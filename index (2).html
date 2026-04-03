@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Coffee Cup — Sainikpuri, Secunderabad</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5efe6;
+      --parchment: #e8dcc8;
+      --brown-deep: #2c1810;
+      --brown-mid: #5c3d2e;
+      --brown-warm: #8b5e3c;
+      --amber: #c17f3e;
+      --gold: #d4a853;
+      --sage: #6b8c5a;
+      --ink: #140904;
+      --smoke: rgba(44, 24, 16, 0.06);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--brown-deep);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 4rem;
+      transition: background 0.5s, box-shadow 0.5s;
+    }
+
+    nav.scrolled {
+      background: rgba(20, 9, 4, 0.93);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(212, 168, 83, 0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      text-decoration: none;
+    }
+
+    .nav-logo em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 239, 230, 0.65);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      background: var(--gold) !important;
+      color: var(--brown-deep) !important;
+      padding: 0.45rem 1.2rem;
+      border-radius: 1px;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('img1.png') center top / cover no-repeat;
+      transform: scale(1.06);
+      transition: transform 8s ease;
+    }
+
+    .hero-bg.loaded {
+      transform: scale(1);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(20, 9, 4, 0.1) 0%, rgba(20, 9, 4, 0.05) 35%, rgba(20, 9, 4, 0.75) 72%, rgba(20, 9, 4, 0.96) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 4rem 5rem;
+      max-width: 820px;
+    }
+
+    .hero-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(212, 168, 83, 0.12);
+      border: 1px solid rgba(212, 168, 83, 0.4);
+      padding: 0.4rem 1rem;
+      border-radius: 1px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--sage);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(0.8)
+      }
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 900;
+      line-height: 0.93;
+      letter-spacing: -0.04em;
+      color: var(--cream);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-content h1 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: rgba(245, 239, 230, 0.65);
+      font-weight: 300;
+      font-style: italic;
+      max-width: 52ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--brown-deep);
+      padding: 0.9rem 2.2rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 1px;
+      display: inline-block;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-gold:hover {
+      background: var(--amber);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(245, 239, 230, 0.35);
+      color: rgba(245, 239, 230, 0.8);
+      padding: 0.9rem 2.2rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 1px;
+      display: inline-block;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 5rem;
+      right: 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      text-align: right;
+      z-index: 2;
+    }
+
+    .stat {
+      background: rgba(20, 9, 4, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 168, 83, 0.2);
+      padding: 0.8rem 1.2rem;
+    }
+
+    .stat-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245, 239, 230, 0.4);
+      margin-top: 0.2rem;
+    }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      background: var(--gold);
+      overflow: hidden;
+      padding: 0.8rem 0;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 25s linear infinite;
+    }
+
+    .marquee-item {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--brown-deep);
+      padding: 0 1.5rem;
+    }
+
+    .marquee-sep {
+      color: var(--brown-warm);
+      opacity: 0.5;
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* GALLERY GRID */
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 300px 300px;
+      gap: 3px;
+      background: var(--ink);
+    }
+
+    .g-main {
+      grid-row: 1 / 3;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .g-cell {
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gallery-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s, filter 0.4s;
+      filter: brightness(0.9) saturate(1.05);
+    }
+
+    .gallery-strip img:hover {
+      transform: scale(1.05);
+      filter: brightness(1) saturate(1.15);
+    }
+
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .about-img {
+      position: relative;
+      overflow: hidden;
+      min-height: 560px;
+    }
+
+    .about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s;
+    }
+
+    .about-img:hover img {
+      transform: scale(1.03);
+    }
+
+    .about-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(44, 24, 16, 0.25) 0%, transparent 60%);
+    }
+
+    .about-stamp {
+      position: absolute;
+      bottom: 2rem;
+      left: 2rem;
+      background: var(--gold);
+      color: var(--brown-deep);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.2rem;
+      border-radius: 1px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .about-content {
+      padding: 6rem 5rem;
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 1.5rem;
+      height: 1px;
+      background: var(--amber);
+    }
+
+    .about-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.2vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-content h2 em {
+      color: var(--amber);
+      font-style: italic;
+    }
+
+    .about-content p {
+      font-size: 1.1rem;
+      line-height: 1.85;
+      color: var(--brown-mid);
+      font-weight: 300;
+      margin-bottom: 1rem;
+      max-width: 48ch;
+    }
+
+    .vibe-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    .vibe-card {
+      border: 1px solid var(--parchment);
+      padding: 1rem 1.2rem;
+      background: var(--smoke);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .vibe-card:hover {
+      border-color: var(--amber);
+      background: rgba(193, 127, 62, 0.05);
+    }
+
+    .vibe-icon {
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .vibe-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brown-warm);
+      margin-bottom: 0.2rem;
+    }
+
+    .vibe-desc {
+      font-size: 0.88rem;
+      color: var(--brown-mid);
+      font-style: italic;
+    }
+
+    /* MENU */
+    .menu-section {
+      background: var(--brown-deep);
+      padding: 7rem 4rem;
+    }
+
+    .menu-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+      gap: 2rem;
+    }
+
+    .menu-top h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      color: var(--cream);
+    }
+
+    .menu-top h2 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .menu-tabs {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .tab-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.1rem;
+      background: transparent;
+      border: 1px solid rgba(245, 239, 230, 0.15);
+      color: rgba(245, 239, 230, 0.4);
+      cursor: pointer;
+      border-radius: 1px;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--brown-deep);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1px;
+      border: 1px solid rgba(245, 239, 230, 0.06);
+    }
+
+    .menu-card {
+      padding: 1.6rem 1.8rem;
+      border: 1px solid rgba(245, 239, 230, 0.06);
+      position: relative;
+      transition: background 0.25s;
+    }
+
+    .menu-card:hover {
+      background: rgba(245, 239, 230, 0.03);
+    }
+
+    .menu-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.4rem;
+    }
+
+    .menu-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.3;
+      flex: 1;
+      padding-right: 0.8rem;
+    }
+
+    .menu-price {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .menu-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245, 239, 230, 0.28);
+    }
+
+    .menu-tag {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.8rem;
+      background: var(--amber);
+      color: var(--brown-deep);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.48rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.5rem;
+      border-radius: 1px;
+    }
+
+    /* PHOTO TRIPTYCH */
+    .photo-feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3px;
+      background: var(--ink);
+    }
+
+    .photo-cell {
+      position: relative;
+      overflow: hidden;
+      height: 400px;
+      cursor: pointer;
+    }
+
+    .photo-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s, filter 0.4s;
+      filter: brightness(0.85) saturate(0.9);
+    }
+
+    .photo-cell:hover img {
+      transform: scale(1.06);
+      filter: brightness(1) saturate(1.1);
+    }
+
+    .photo-cell-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 9, 4, 0.75) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+
+    .photo-cell:hover .photo-cell-overlay {
+      opacity: 1;
+    }
+
+    .photo-cell-label {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--cream);
+      font-size: 1.1rem;
+    }
+
+    /* REVIEWS */
+    .reviews {
+      padding: 7rem 4rem;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reviews::before {
+      content: '"';
+      position: absolute;
+      top: -3rem;
+      left: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 22rem;
+      color: var(--parchment);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .reviews-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .reviews-head {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .reviews-head h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .reviews-head h2 em {
+      color: var(--amber);
+      font-style: italic;
+    }
+
+    .rating-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 1.5rem 0 3rem;
+    }
+
+    .rating-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      font-weight: 900;
+      color: var(--brown-deep);
+      line-height: 1;
+    }
+
+    .rating-right {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .stars {
+      font-size: 1.3rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    .rating-count {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--brown-warm);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: var(--parchment);
+      padding: 2rem;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .review-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(44, 24, 16, 0.12);
+    }
+
+    .review-stars {
+      color: var(--gold);
+      font-size: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .review-text {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--brown-mid);
+      font-style: italic;
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+
+    .review-author {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brown-warm);
+    }
+
+    /* VISIT */
+    .visit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .visit-img {
+      position: relative;
+      overflow: hidden;
+      min-height: 580px;
+    }
+
+    .visit-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .visit-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, transparent 60%, rgba(44, 16, 8, 0.3));
+    }
+
+    .visit-content {
+      background: var(--brown-deep);
+      padding: 6rem 4.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2rem;
+      color: var(--cream);
+    }
+
+    .visit-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .visit-content h2 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .info-icon-box {
+      width: 40px;
+      height: 40px;
+      background: rgba(212, 168, 83, 0.1);
+      border: 1px solid rgba(212, 168, 83, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .info-lbl {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+
+    .info-val {
+      font-size: 0.98rem;
+      color: rgba(245, 239, 230, 0.75);
+      line-height: 1.5;
+    }
+
+    .info-val a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .info-val a:hover {
+      color: var(--gold);
+    }
+
+    .open-pill {
+      display: inline-block;
+      background: var(--sage);
+      color: #fff;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 99px;
+      margin-left: 0.5rem;
+    }
+
+    .visit-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 3.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+      border-top: 1px solid rgba(212, 168, 83, 0.1);
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-logo em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .footer-tagline {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: rgba(245, 239, 230, 0.3);
+      margin-bottom: 1rem;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .social-btn {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(212, 168, 83, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: rgba(245, 239, 230, 0.4);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .social-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .footer-col-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-links a {
+      font-size: 0.9rem;
+      color: rgba(245, 239, 230, 0.4);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--cream);
+    }
+
+    .footer-bottom {
+      grid-column: 1/-1;
+      border-top: 1px solid rgba(245, 239, 230, 0.06);
+      padding-top: 1.5rem;
+      margin-top: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245, 239, 230, 0.2);
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.96);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 2rem;
+      cursor: pointer;
+      font-family: 'DM Mono', monospace;
+      transition: color 0.2s;
+    }
+
+    .lb-close:hover {
+      color: var(--gold);
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 1.5rem;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lb-nav:hover {
+      background: var(--gold);
+      color: var(--brown-deep);
+      border-color: var(--gold);
+    }
+
+    .lb-prev {
+      left: 1.5rem;
+    }
+
+    .lb-next {
+      right: 1.5rem;
+    }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-content {
+        padding: 0 1.5rem 4rem;
+      }
+
+      .hero-stats {
+        display: none;
+      }
+
+      .gallery-strip {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 200px 200px;
+      }
+
+      .g-main {
+        grid-row: 1/2;
+        grid-column: 1/3;
+      }
+
+      .about,
+      .visit {
+        grid-template-columns: 1fr;
+      }
+
+      .about-img,
+      .visit-img {
+        min-height: 300px;
+      }
+
+      .about-content {
+        padding: 3rem 1.5rem;
+      }
+
+      .menu-section {
+        padding: 4rem 1.5rem;
+      }
+
+      .menu-top {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-feature {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-cell {
+        height: 260px;
+      }
+
+      .reviews {
+        padding: 4rem 1.5rem;
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .visit-content {
+        padding: 3rem 1.5rem;
+      }
+
+      footer {
+        grid-template-columns: 1fr;
+        padding: 2.5rem 1.5rem;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <div class="lb-close" id="lbClose">✕</div>
+    <div class="lb-nav lb-prev" id="lbPrev">‹</div>
+    <img id="lbImg" src="" alt="Gallery">
+    <div class="lb-nav lb-next" id="lbNext">›</div>
+  </div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">the coffee <em>cup</em></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#visit" class="nav-cta">Visit Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content reveal">
+      <h1>Where <em>Stories</em><br>Brew Over<br>Coffee<em>-The Coffee Cup</em></h1>
+      <p class="hero-sub">A rustic-chic haven draped in art, lined with books, and kissed by the open sky — tucked in
+        Sainikpuri, Secunderabad.</p>
+      <div class="hero-actions">
+        <a href="https://zomato.com" target="_blank" class="btn-gold">Reserve a Table</a>
+        <a href="#menu" class="btn-ghost">Explore Menu</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-val">4.3★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">16K</div>
+        <div class="stat-label">Reviews</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">11K+</div>
+        <div class="stat-label">Photos</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="mtrack"></div>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="gallery-strip" id="gallery">
+    <div class="g-main g-cell"><img src="img1.png" alt="Interior ambience" data-lb="0"></div>
+    <div class="g-cell"><img src="img9.png" alt="Daytime seating" data-lb="1"></div>
+    <div class="g-cell"><img src="img4.png" alt="Evening crowd" data-lb="2"></div>
+    <div class="g-cell"><img src="img3.png" alt="Art on pillars" data-lb="3"></div>
+    <div class="g-cell"><img src="img2.png" alt="Plants and lights" data-lb="4"></div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-img">
+      <img src="img8.png" alt="The Coffee Cup brick entrance sign">
+      <div class="about-img-overlay"></div>
+      <div class="about-stamp">Est. · Sainikpuri, Secunderabad</div>
+    </div>
+    <div class="about-content">
+      <div class="reveal">
+        <p class="section-label">Our Story</p>
+        <h2>A <em>living room</em><br>for the neighbourhood</h2>
+        <p>Climb the steps past the old brick wall, walk under strings of warm fairy lights, and step into a world of
+          rattan lanterns, hanging spider plants, exposed red pipes, and walls adorned with eclectic art.</p>
+        <p>The Coffee Cup is Sainikpuri's best-kept secret — a partially open-air cafe where you can lose yourself in a
+          book, linger over a brownie shake, or simply breathe.</p>
+        <div class="vibe-grid">
+          <div class="vibe-card">
+            <div class="vibe-icon">📚</div>
+            <div class="vibe-title">Books & Art</div>
+            <div class="vibe-desc">Floor-to-ceiling shelves & rotating local art</div>
+          </div>
+          <div class="vibe-card">
+            <div class="vibe-icon">🌿</div>
+            <div class="vibe-title">Open Air</div>
+            <div class="vibe-desc">Lush plants, natural light & gentle breeze</div>
+          </div>
+          <div class="vibe-card">
+            <div class="vibe-icon">🎵</div>
+            <div class="vibe-title">Great Music</div>
+            <div class="vibe-desc">Curated playlists for every mood</div>
+          </div>
+          <div class="vibe-card">
+            <div class="vibe-icon">☕</div>
+            <div class="vibe-title">Soulful Coffee</div>
+            <div class="vibe-desc">From cappuccinos to lemon ginger chai</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-section" id="menu">
+    <div class="menu-top reveal">
+      <div>
+        <p class="section-label" style="color:var(--gold)">Highlights</p>
+        <h2>Crafted with <em>soul</em></h2>
+      </div>
+      <div class="menu-tabs">
+        <button class="tab-btn active" onclick="filterMenu('all',this)">All</button>
+        <button class="tab-btn" onclick="filterMenu('drinks',this)">Drinks</button>
+        <button class="tab-btn" onclick="filterMenu('food',this)">Food</button>
+        <button class="tab-btn" onclick="filterMenu('desserts',this)">Desserts</button>
+      </div>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- PHOTO TRIPTYCH -->
+  <div class="photo-feature">
+    <div class="photo-cell" data-lb="5"><img src="img5.png" alt="Pasta">
+      <div class="photo-cell-overlay">
+        <div class="photo-cell-label">White Sauce Pasta</div>
+      </div>
+    </div>
+    <div class="photo-cell" data-lb="6"><img src="img6.png" alt="Cappuccino">
+      <div class="photo-cell-overlay">
+        <div class="photo-cell-label">Cappuccino</div>
+      </div>
+    </div>
+    <div class="photo-cell" data-lb="7"><img src="img7.png" alt="Night entrance">
+      <div class="photo-cell-overlay">
+        <div class="photo-cell-label">The Entrance at Night</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="reviews-inner">
+      <div class="reviews-head reveal">
+        <p class="section-label" style="justify-content:center">What People Say</p>
+        <h2>Loved by <em>thousands</em></h2>
+      </div>
+      <div class="rating-display reveal">
+        <div class="rating-num">4.3</div>
+        <div class="rating-right">
+          <div class="stars">★★★★☆</div>
+          <div class="rating-count">15,926 Google Reviews</div>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Ambience ⭐⭐⭐⭐⭐ Food ⭐⭐⭐⭐ Staff ⭐⭐⭐⭐⭐ Service ⭐⭐⭐⭐ Overall great experience. The vibe
+            is just unmatched."</p>
+          <div class="review-author">— Verified Google Review</div>
+        </div>
+        <div class="review-card reveal" style="transition-delay:.15s">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"I loved the lemon ginger chai, the book collection, and the music. This place has a
+            soul — you feel it the moment you walk in."</p>
+          <div class="review-author">— Verified Google Review</div>
+        </div>
+        <div class="review-card reveal" style="transition-delay:.3s">
+          <div class="review-stars">★★★★☆</div>
+          <p class="review-text">"The Brownie Shake is absolutely divine. Open-air seating with the plants and fairy
+            lights makes evenings truly magical here."</p>
+          <div class="review-author">— Verified Google Review</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="visit-img">
+      <img src="img9.png" alt="Inside The Coffee Cup">
+    </div>
+    <div class="visit-content">
+      <div class="reveal">
+        <p class="section-label" style="color:var(--gold)">Find Us</p>
+        <h2>Come find<br>your <em>corner</em></h2>
+      </div>
+      <div class="info-row reveal">
+        <div class="info-icon-box">📍</div>
+        <div>
+          <div class="info-lbl">Address</div>
+          <div class="info-val">1st Floor, E89, Gokul Nagar Rd,<br>behind BP Petrol Bunk, Sainikpuri,<br>Secunderabad,
+            Telangana 500094</div>
+        </div>
+      </div>
+      <div class="info-row reveal">
+        <div class="info-icon-box">🕐</div>
+        <div>
+          <div class="info-lbl">Hours</div>
+          <div class="info-val">Open daily until 11:30 PM <span class="open-pill">Open Now</span><br><span
+              style="font-size:0.78rem;color:rgba(245,239,230,0.3);font-style:italic;">People typically spend 20 min –
+              1.5 hrs</span></div>
+        </div>
+      </div>
+      <div class="info-row reveal">
+        <div class="info-icon-box">📞</div>
+        <div>
+          <div class="info-lbl">Phone</div>
+          <div class="info-val"><a href="tel:09993095757">099930 95757</a></div>
+        </div>
+      </div>
+      <div class="info-row reveal">
+        <div class="info-icon-box">🌐</div>
+        <div>
+          <div class="info-lbl">Order / Reserve</div>
+          <div class="info-val">
+            <a href="https://zomato.com" target="_blank">Zomato</a> &nbsp;·&nbsp;
+            <a href="https://swiggy.com" target="_blank">Swiggy</a> &nbsp;·&nbsp;
+            <a href="https://hipal.life" target="_blank">Full Menu</a>
+          </div>
+        </div>
+      </div>
+      <div class="visit-btns reveal">
+        <a href="https://zomato.com" target="_blank" class="btn-gold">Reserve a Table</a>
+        <a href="https://maps.google.com/?q=The+Coffee+Cup+Sainikpuri+Secunderabad" target="_blank"
+          class="btn-ghost">Get Directions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-logo">the coffee <em>cup</em></div>
+      <div class="footer-tagline">Where stories brew over coffee.</div>
+      <div class="footer-social">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">ig</a>
+        <a href="#" class="social-btn">yt</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Reach Us</div>
+      <ul class="footer-links">
+        <li><a href="tel:09993095757">099930 95757</a></li>
+        <li><a href="https://zomato.com" target="_blank">Reserve on Zomato</a></li>
+        <li><a href="https://swiggy.com" target="_blank">Order on Swiggy</a></li>
+        <li><a href="https://hipal.life" target="_blank">Full Menu</a></li>
+        <li><a href="https://maps.google.com/?q=The+Coffee+Cup+Sainikpuri" target="_blank">Google Maps</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 The Coffee Cup · Sainikpuri, Secunderabad, Telangana</div>
+      <div class="footer-copy">Made with ☕ for Sainikpuri</div>
+    </div>
+  </footer>
+
+  <script>
+    // HERO
+    setTimeout(() => {
+      const bg = document.getElementById('heroBg');
+      bg.classList.add('loaded');
+    }, 100);
+
+    // NAV SCROLL
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // MARQUEE
+    const marqItems = ['Brownie Shake', 'Fish & Chips', 'Cappuccino', 'Mac N Cheese', 'Blue Mojito', 'Lemon Ginger Chai', 'White Sauce Pasta', 'Sizzling Brownie', 'Onion Rings', 'Bombay Sandwich'];
+    const mtrack = document.getElementById('mtrack');
+    let mhtml = '';
+    for (let i = 0; i < 2; i++) marqItems.forEach(item => { mhtml += `<span class="marquee-item">${item}</span><span class="marquee-sep"> · </span>`; });
+    mtrack.innerHTML = mhtml;
+
+    // MENU DATA
+    const menuItems = [
+      { name: "Brownie Shake", price: "₹340", cat: "desserts", reviews: 22, tag: "Most Loved" },
+      { name: "Cappuccino Coffee", price: null, cat: "drinks", reviews: 2, tag: null },
+      { name: "Blue Mojito Pitcher", price: null, cat: "drinks", reviews: 0, tag: null },
+      { name: "Coffee with Vanilla", price: null, cat: "drinks", reviews: 0, tag: null },
+      { name: "Lemon Ginger Chai", price: null, cat: "drinks", reviews: 0, tag: "Fan Fave" },
+      { name: "Fish & Chips", price: "₹400", cat: "food", reviews: 4, tag: null },
+      { name: "White Sauce Pasta", price: null, cat: "food", reviews: 18, tag: null },
+      { name: "Veg & Non-Veg Platter", price: null, cat: "food", reviews: 1, tag: null },
+      { name: "Mac N Cheese", price: "₹360", cat: "food", reviews: 7, tag: null },
+      { name: "Bombay Sandwich", price: "₹240", cat: "food", reviews: 1, tag: null },
+      { name: "Clubhouse Chicken Sandwich", price: "₹380", cat: "food", reviews: 1, tag: null },
+      { name: "Tex-Mex Sizzling Burger", price: "₹380", cat: "food", reviews: 0, tag: null },
+      { name: "Red Sauce Pasta", price: null, cat: "food", reviews: 0, tag: null },
+      { name: "French Fries with Cheese", price: null, cat: "food", reviews: 0, tag: null },
+      { name: "Crispy Onion Rings", price: "₹210", cat: "food", reviews: 0, tag: null },
+      { name: "Continental Veg Breakfast", price: "₹430", cat: "food", reviews: 0, tag: null },
+      { name: "Mixed Seafood Sizzler", price: null, cat: "food", reviews: 0, tag: null },
+      { name: "Sizzling Brownie with Ice Cream", price: null, cat: "desserts", reviews: 0, tag: "Must Try" },
+    ];
+
+    function renderMenu(filter) {
+      const grid = document.getElementById('menuGrid');
+      const items = filter === 'all' ? menuItems : menuItems.filter(i => i.cat === filter);
+      grid.innerHTML = items.map(i => `
+    <div class="menu-card">
+      ${i.tag ? `<div class="menu-tag">${i.tag}</div>` : ''}
+      <div class="menu-card-top">
+        <div class="menu-name">${i.name}</div>
+        <div class="menu-price">${i.price || '—'}</div>
+      </div>
+      <div class="menu-meta">${i.reviews > 0 ? `★ ${i.reviews} review${i.reviews > 1 ? 's' : ''}` : 'New on menu'}</div>
+    </div>
+  `).join('');
+    }
+    function filterMenu(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMenu(cat);
+    }
+    renderMenu('all');
+
+    // LIGHTBOX
+    const lbImages = ['img1.png', 'img9.png', 'img4.png', 'img3.png', 'img2.png', 'img5.png', 'img6.png', 'img7.png', 'img8.png'];
+    let lbIdx = 0;
+    const lb = document.getElementById('lightbox');
+    const lbImgEl = document.getElementById('lbImg');
+
+    function openLightbox(i) {
+      lbIdx = i;
+      lbImgEl.src = lbImages[i];
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+    function lbNav(dir) { lbIdx = (lbIdx + dir + lbImages.length) % lbImages.length; lbImgEl.src = lbImages[lbIdx]; }
+
+    document.getElementById('lbClose').onclick = closeLb;
+    document.getElementById('lbPrev').onclick = () => lbNav(-1);
+    document.getElementById('lbNext').onclick = () => lbNav(1);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowRight') lbNav(1);
+      if (e.key === 'ArrowLeft') lbNav(-1);
+    });
+
+    // Attach lightbox to gallery images
+    document.querySelectorAll('[data-lb]').forEach(el => {
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', () => openLightbox(parseInt(el.dataset.lb)));
+    });
+
+    // SCROLL REVEAL
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>
